@@ -1,7 +1,18 @@
 {
   "name": "ruru-bazi-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
+  "mcpName": "io.github.xiao0556/ruru-bazi-mcp",
   "description": "Deterministic BaZi and true solar time calculations over local MCP stdio",
+  "homepage": "https://imruru.com/en/bazi-chart",
+  "keywords": [
+    "bazi",
+    "four-pillars",
+    "true-solar-time",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "chinese-astrology"
+  ],
   "type": "module",
   "license": "MIT",
   "repository": {

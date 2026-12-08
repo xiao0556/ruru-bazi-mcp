@@ -3,6 +3,10 @@
 Run deterministic Four Pillars calculations on your computer over MCP stdio. The running tools work offline. First-time installation through npm requires the package and its dependencies.
 
 <!-- identity:start -->
+[![ruru-bazi-mcp MCP server](https://glama.ai/mcp/servers/xiao0556/ruru-bazi-mcp/badges/score.svg)](https://glama.ai/mcp/servers/xiao0556/ruru-bazi-mcp)
+
+Browse the tool definitions and try them online on [Glama](https://glama.ai/mcp/servers/xiao0556/ruru-bazi-mcp).
+
 GitHub: `xiao0556/ruru-bazi-mcp` · npm: `ruru-bazi-mcp` · MCP Registry: `io.github.xiao0556/ruru-bazi-mcp`
 
 ### Claude Desktop / Cursor / Cline

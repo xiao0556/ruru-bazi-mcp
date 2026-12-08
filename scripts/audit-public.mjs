@@ -8,6 +8,7 @@ export const publicFiles = [
   ".github/workflows/ci.yml", ".gitignore", "LICENSE", "SECURITY.md",
   "README.md", "README.zh-CN.md", "package.json", "package-lock.json", "package-identity.json",
   "tsconfig.json", "server.json", "smithery.yaml", "mcpb/manifest.json",
+  "glama.json", "assets/logo-400.png",
   "skills/ruru-bazi/SKILL.md",
   "scripts/apply-identity.mjs", "scripts/audit-public.mjs", "scripts/build-mcpb.mjs",
   "scripts/clean-build.mjs", "scripts/sync-core.mjs",
@@ -19,6 +20,9 @@ export const publicFiles = [
 export const compiledFiles = publicFiles.filter((file) => file.startsWith("src/") && file.endsWith(".ts"))
   .map((file) => file.replace(/^src\//, "dist/").replace(/\.ts$/, ".js"));
 const allowed = new Set(publicFiles);
+const logoFile = "assets/logo-400.png";
+const pngSignature = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+const maxLogoBytes = 256 * 1024;
 initSync();
 // Bracketed literals keep the policy expressions themselves scannable.
 const forbidden = [
@@ -72,7 +76,15 @@ export function auditPublic(root = packageRoot, options = { allowBuildOutputs: t
   const dependencies = Object.keys(packageJson.dependencies);
   for (const file of found) {
     const fullPath = join(root, file);
-    if (!lstatSync(fullPath).isFile()) throw new Error("Invalid public file: " + file);
+    const stat = lstatSync(fullPath);
+    if (!stat.isFile()) throw new Error("Invalid public file: " + file);
+    if (file === logoFile) {
+      if (stat.size > maxLogoBytes) throw new Error("PNG exceeds size limit: " + file);
+      if (!readFileSync(fullPath).subarray(0, pngSignature.length).equals(pngSignature)) {
+        throw new Error("Invalid PNG signature: " + file);
+      }
+      continue;
+    }
     const content = new TextDecoder("utf-8", { fatal: true }).decode(readFileSync(fullPath));
     if (content.includes("\0")) throw new Error("Binary content in " + file);
 
@@ -80,7 +92,7 @@ export function auditPublic(root = packageRoot, options = { allowBuildOutputs: t
 
     if (file.startsWith("src/") && file.endsWith(".ts")) auditImports(file, content, dependencies);
   }
-  console.log(`Public boundary: ${found.size} allowlisted UTF-8 files verified`);
+  console.log(`Public boundary: ${found.size} allowlisted files verified (${found.size - 1} UTF-8, 1 PNG)`);
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) auditPublic();

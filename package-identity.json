@@ -2,6 +2,7 @@
   "active": "personal-repo",
   "presets": {
     "brand-org": {
+      "githubOwner": "imruru",
       "repository": "imruru/bazi-mcp",
       "npmName": "@imruru/bazi-mcp",
       "serverName": "ruru-bazi-mcp",
@@ -9,6 +10,7 @@
       "registryName": "io.github.imruru/bazi-mcp"
     },
     "personal-repo": {
+      "githubOwner": "xiao0556",
       "repository": "xiao0556/ruru-bazi-mcp",
       "npmName": "ruru-bazi-mcp",
       "serverName": "ruru-bazi-mcp",

@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "ruru-bazi-mcp",
   "display_name": "RURU BaZi MCP",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Deterministic BaZi and true solar time calculations over local MCP stdio",
   "author": {
     "name": "RURU"

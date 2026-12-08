@@ -43,9 +43,20 @@ test("both identity presets round-trip exactly with no inactive repository metad
     assert.equal(live.active, preset);
     const npm = JSON.parse(readFileSync(join(dir, "package.json"), "utf8"));
     const registry = JSON.parse(readFileSync(join(dir, "server.json"), "utf8"));
+    const lock = JSON.parse(readFileSync(join(dir, "package-lock.json"), "utf8"));
+    const manifest = JSON.parse(readFileSync(join(dir, "mcpb/manifest.json"), "utf8"));
+    const glama = JSON.parse(readFileSync(join(dir, "glama.json"), "utf8"));
     assert.equal(npm.name, presets[preset].npmName);
     assert.equal(registry.name, presets[preset].registryName);
+    assert.equal(npm.mcpName, registry.name);
     assert.equal(registry.packages[0].identifier, npm.name);
+    assert.equal(registry.websiteUrl, npm.homepage);
+    for (const version of [lock.version, lock.packages[""].version, registry.version, registry.packages[0].version, manifest.version]) {
+      assert.equal(version, npm.version);
+    }
+    assert.deepEqual(glama.maintainers, [presets[preset].githubOwner]);
+    const glamaUrl = "https://glama.ai/mcp/servers/" + presets[preset].repository;
+    assert(readFileSync(join(dir, "README.md"), "utf8").includes(`(${glamaUrl}/badges/score.svg)](${glamaUrl})`));
     const inactive = preset === active ? other : active;
     for (const file of identityFiles) {
       const content = readFileSync(join(dir, file), "utf8");
@@ -72,6 +83,21 @@ test("boundary guard rejects unlisted files, symlinks, imports and secret marker
   assert.throws(() => auditPublic(dir, {}), /Import outside public source/);
   writeFileSync(runtime, "// " + ["CLIENT", "SECRET"].join("_") + " = synthetic\n");
   assert.throws(() => auditPublic(dir, {}), /Private-content marker/);
+});
+
+test("only the allowlisted PNG can bypass UTF-8 checks", (t) => {
+  const dir = copyFixture(t);
+  const logo = join(dir, "assets/logo-400.png");
+  const original = readFileSync(logo);
+  writeFileSync(logo, "not a PNG");
+  assert.throws(() => auditPublic(dir, {}), /Invalid PNG signature/);
+  const oversized = Buffer.alloc(256 * 1024 + 1);
+  original.copy(oversized);
+  writeFileSync(logo, oversized);
+  assert.throws(() => auditPublic(dir, {}), /PNG exceeds size limit/);
+  writeFileSync(logo, original);
+  writeFileSync(join(dir, "README.md"), original);
+  assert.throws(() => auditPublic(dir, {}), /utf-8/i);
 });
 
 test("portable core check rejects content tampering", (t) => {
