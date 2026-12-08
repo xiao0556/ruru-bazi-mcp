@@ -1,0 +1,25 @@
+{
+  "manifest_version": "0.3",
+  "name": "ruru-bazi-mcp",
+  "display_name": "RURU BaZi MCP",
+  "version": "0.1.0",
+  "description": "Deterministic BaZi and true solar time calculations over local MCP stdio",
+  "author": {
+    "name": "RURU"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xiao0556/ruru-bazi-mcp"
+  },
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "dist/cli.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/dist/cli.js"
+      ]
+    }
+  }
+}

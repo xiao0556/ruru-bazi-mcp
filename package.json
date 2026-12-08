@@ -1,0 +1,43 @@
+{
+  "name": "ruru-bazi-mcp",
+  "version": "0.1.0",
+  "description": "Deterministic BaZi and true solar time calculations over local MCP stdio",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xiao0556/ruru-bazi-mcp.git"
+  },
+  "bin": {
+    "ruru-bazi-mcp": "dist/cli.js"
+  },
+  "files": [
+    "dist/**/*.js",
+    "README.zh-CN.md",
+    "SECURITY.md",
+    "skills"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/clean-build.mjs && tsc",
+    "typecheck": "tsc --noEmit",
+    "check": "node scripts/apply-identity.mjs --check && node scripts/sync-core.mjs --check && node scripts/audit-public.mjs",
+    "test": "npm run build && node --test checks/*.mjs",
+    "build:mcpb": "npm run build && node scripts/build-mcpb.mjs",
+    "prepack": "npm run check && npm run build"
+  },
+  "dependencies": {
+    "@js-temporal/polyfill": "0.5.1",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "tyme4ts": "1.5.2",
+    "zod": "4.6.6"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.3",
+    "adm-zip": "0.5.17",
+    "es-module-lexer": "2.3.2",
+    "typescript": "7.0.2"
+  }
+}

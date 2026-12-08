@@ -1,0 +1,9 @@
+{
+  "server/core/errors.ts": "87d3fb0b3dba172d5e69206c610c06f49b78f7885bac65af32cc3fa805623703",
+  "server/modules/charting/calculation-core.ts": "4369d11c49aa07768525d30daaf193af2ed1efaa6f588a54f3972e98f5f79690",
+  "server/modules/charting/equation-of-time.ts": "718e2210bcaa40e7d957a2f62c8eb771183195dbb5080153fad28dfa8c662de9",
+  "server/modules/charting/relations.ts": "e22f729b7c6a6d7e97352db6464abeb5f7d681b322fb5ca5e39f0c2c4f4846d7",
+  "shared/calculation.ts": "4f1930c7f6a866651ac8882992d48cfa5251931d7e9c73a7e4a494e05837de76",
+  "shared/chart-types.ts": "f8b6813a4ea924777dc9842a77dda4ba8046f4a69fb5465b19400c1c206b68c9",
+  "shared/luck-calendar-years.ts": "704c30bc1e8e893df03dadb252ef52b5b8ecb0475a2433bd2ca76b9c817f4d15"
+}

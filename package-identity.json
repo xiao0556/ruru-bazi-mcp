@@ -1,0 +1,19 @@
+{
+  "active": "personal-repo",
+  "presets": {
+    "brand-org": {
+      "repository": "imruru/bazi-mcp",
+      "npmName": "@imruru/bazi-mcp",
+      "serverName": "ruru-bazi-mcp",
+      "bin": "ruru-bazi-mcp",
+      "registryName": "io.github.imruru/bazi-mcp"
+    },
+    "personal-repo": {
+      "repository": "xiao0556/ruru-bazi-mcp",
+      "npmName": "ruru-bazi-mcp",
+      "serverName": "ruru-bazi-mcp",
+      "bin": "ruru-bazi-mcp",
+      "registryName": "io.github.xiao0556/ruru-bazi-mcp"
+    }
+  }
+}

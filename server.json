@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.xiao0556/ruru-bazi-mcp",
+  "title": "RURU BaZi MCP",
+  "description": "Deterministic BaZi and true solar time calculations over local MCP stdio",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/xiao0556/ruru-bazi-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "ruru-bazi-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
