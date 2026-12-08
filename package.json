@@ -1,6 +1,6 @@
 {
   "name": "ruru-bazi-mcp",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "mcpName": "io.github.xiao0556/ruru-bazi-mcp",
   "description": "Deterministic BaZi and true solar time calculations over local MCP stdio",
   "homepage": "https://imruru.com/en/bazi-chart",

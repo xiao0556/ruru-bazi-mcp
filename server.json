@@ -3,7 +3,7 @@
   "name": "io.github.xiao0556/ruru-bazi-mcp",
   "title": "RURU BaZi MCP",
   "description": "Deterministic BaZi and true solar time calculations over local MCP stdio",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "websiteUrl": "https://imruru.com/en/bazi-chart",
   "repository": {
     "url": "https://github.com/xiao0556/ruru-bazi-mcp",
@@ -13,7 +13,7 @@
     {
       "registryType": "npm",
       "identifier": "ruru-bazi-mcp",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "transport": {
         "type": "stdio"
       }

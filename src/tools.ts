@@ -47,7 +47,7 @@ const pillar = z.string().length(2).refine((name) => {
   }
 }, "Expected an exact two-character stem-branch from the sexagenary cycle");
 export const relationsSchema = z.strictObject({
-  pillars: z.tuple([pillar, pillar, pillar, pillar]).describe("Year, month, day, hour"),
+  pillars: z.array(pillar).length(4).describe("Four pillars in order: [year, month, day, hour]"),
   decadeLuck: pillar.optional(),
   annualLuck: pillar.optional(),
 });

@@ -5,5 +5,5 @@ export const identity = {
   "serverName": "ruru-bazi-mcp",
   "bin": "ruru-bazi-mcp",
   "registryName": "io.github.xiao0556/ruru-bazi-mcp",
-  "version": "0.1.1"
+  "version": "0.1.2"
 } as const;

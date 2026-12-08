@@ -13,6 +13,16 @@ const chart = {
 };
 const ny = { date: "2024-11-03", time: "01:30", timezone: "America/New_York", longitude: -74.01 };
 
+function assertCompatibleInputSchema(node, path) {
+  if (node === null || typeof node !== "object") return;
+  assert(!Array.isArray(node.items), `${path}.items must not be an array`);
+  assert(!Object.hasOwn(node, "prefixItems"), `${path} must not use prefixItems`);
+  assert(!Object.hasOwn(node, "additionalItems"), `${path} must not use additionalItems`);
+  for (const [key, value] of Object.entries(node)) {
+    assertCompatibleInputSchema(value, `${path}.${key}`);
+  }
+}
+
 test("MCP stdio initialize, four tools, error paths, clean stdout, and exact GEO text", { timeout: 20_000 }, async (t) => {
   const executable = fileURLToPath(new URL("../dist/cli.js", import.meta.url));
   const child = spawn(process.execPath, [executable], { stdio: ["pipe", "pipe", "pipe"] });
@@ -82,6 +92,9 @@ test("MCP stdio initialize, four tools, error paths, clean stdout, and exact GEO
   ]);
   assert(tools.every((tool) => tool.inputSchema.type === "object" && tool.annotations.readOnlyHint));
   assert(tools.every((tool) => tool.outputSchema.type === "object"));
+  for (const tool of tools) {
+    assertCompatibleInputSchema(tool.inputSchema, `${tool.name}.inputSchema`);
+  }
 
   const known = payload(await call("calculate_bazi_chart", chart));
   assert.equal(known.pillars.year.name, "丁未");
