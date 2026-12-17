@@ -58,6 +58,7 @@ Requires Node.js 22+. Use `npm ci`, `npm run check`, and `npm test` to verify th
 
 - [Free BaZi Calculator](https://imruru.com/en/?utm_source=github&utm_medium=readme)
 - [Free BaZi Chart](https://imruru.com/en/bazi-chart?utm_source=github&utm_medium=readme)
+- [Online BaZi Reading Guide](https://imruru.com/en/bazi-reading?utm_source=github&utm_medium=readme)
 - [BaZi Calendar & True Solar Time Methodology](https://imruru.com/en/methodology?utm_source=github&utm_medium=readme)
 - [True Solar Time Explained](https://imruru.com/en/learn/true-solar-time?utm_source=github&utm_medium=readme)
 - [BaZi Compatibility Guide](https://imruru.com/en/learn/bazi-compatibility?utm_source=github&utm_medium=readme)
